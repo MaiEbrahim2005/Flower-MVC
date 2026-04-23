@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "My Cart";
+}
+
+@section Styles {
+    <style>
+        .icons a {
+            position: relative;
+            display: inline-block;
+        }
+
+        #cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e84393;
+            color: #fff;
+            font-size: 1.2rem;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+    </style>
+}
+
+<section class="cart-section" style="padding-top: 15rem;">
+    <h1 class="heading"> shopping <span>cart</span> </h1>
+
+    <div id="cart-container" class="cart-wrapper">
+        <div class="cart-item-card">
+            <div class="item-img">
+                <img src="~/assets/images/rose.jpg" alt="Pink Rose">
+            </div>
+            <div class="item-info">
+                <h3>Pink Rose</h3>
+                <p class="unit-p">Unit Price: 45 LE</p>
+
+                <div class="item-actions">
+                    <div class="qty-selector">
+                        <button type="button">-</button>
+                        <span>1</span>
+                        <button type="button">+</button>
+                    </div>
+                    <button class="remove-link" type="button">Remove Item</button>
+                </div>
+            </div>
+            <div class="item-total-column">
+                <p class="total-label">Subtotal</p>
+                <span class="total-val">45 LE</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-footer" class="cart-summary-card">
+        <div class="total-row">
+            <span>Total:</span>
+            <span id="final-price">45 LE</span>
+        </div>
+        <div id="checkout-section">
+            <h2 class="sub-heading">Checkout Details</h2>
+            <form class="checkout-form">
+                <input type="text" placeholder="Full Name" required class="form-input">
+                <input type="number" placeholder="Phone Number" required class="form-input">
+                <input type="text" placeholder="Address" required class="form-input">
+
+                <button type="submit" class="sub-btn">Place Order Now</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        console.log("Cart page loaded - LocalStorage logic removed.");
+    </script>
+}

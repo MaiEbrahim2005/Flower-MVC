@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flower</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+    <link rel="stylesheet" href="~/css/colors/colors.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <header>
+        <input type="checkbox" id="toggler" />
+        <label for="toggler" class="fas fa-bars"></label>
+        <a href="/Home/Index" class="logo">Flower <span>.</span></a>
+        <nav class="navBar">
+            <a href="/Home/Index#home">home</a>
+            <a href="/Home/Index#about">about</a>
+            <a href="/Home/Products">products</a>
+            <a href="/Home/Index#review">review</a>
+            <a href="/Home/Index#contact">contact</a>
+        </nav>
+        <div class="icons">
+            <a href="/Home/Cart" class="fas fa-shopping-cart" style="position: relative;">
+                <span id="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <section class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="/Home/Index#home">home</a>
+                <a href="/Home/Index#about">about</a>
+                <a href="/Home/Products">products</a>
+                <a href="/Home/Index#review">review</a>
+                <a href="/Home/Index#contact">contact</a>
+            </div>
+            <div class="box">
+                <h3>contact info</h3>
+                <a href="tel:+201222225554">+201222255554</a>
+                <a href="mailto:maiisaad125@gmail.com">maiisaad125@gmail.com</a>
+            </div>
+        </div>
+        <div class="credit">
+            created by <span>TEAM</span> all rights reserved
+        </div>
+    </section>
+
+    <script src="~/js/script.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+    </script>
+</body>
+</html>
